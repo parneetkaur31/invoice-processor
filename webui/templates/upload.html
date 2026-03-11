@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Invoice Extractor</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f5f7fb;
+    margin:0;
+}
+
+.container{
+    width:600px;
+    margin:80px auto;
+    background:white;
+    padding:40px;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.drop-area{
+    border:2px dashed #4a90e2;
+    padding:40px;
+    text-align:center;
+    border-radius:10px;
+    background:#f9fbff;
+}
+
+.drop-area input{
+    margin-top:20px;
+}
+
+button{
+    margin-top:25px;
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#4a90e2;
+    color:white;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#3b7bd1;
+}
+
+.error{
+    color:red;
+    margin-bottom:15px;
+    text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Invoice Processor</h1>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<div class="drop-area">
+
+<p>Upload PDF Invoices</p>
+
+<input type="file" name="files" multiple accept=".pdf">
+
+</div>
+
+<button type="submit">Process Invoices</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

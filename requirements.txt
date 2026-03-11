@@ -1,0 +1,12 @@
+Django>=5.1
+gunicorn
+whitenoise
+dj-database-url
+psycopg2-binary
+pdfplumber
+pandas
+pytesseract
+pdf2image
+joblib
+scikit-learn
+openpyxl
